@@ -35,7 +35,7 @@ export default function JpgToPdfPage() {
       }
 
       const pdfBytes = await pdfDoc.save();
-      return new Blob([new Uint8Array(pdfBytes)], { type: 'application/pdf' });
+      return new Blob([new Uint8Array(pdfBytes) as any], { type: 'application/pdf' });
     } catch (error) {
       console.error('Error converting JPG to PDF:', error);
       throw new Error('Failed to convert images to PDF. Please ensure they are valid JPG/PNG files.');

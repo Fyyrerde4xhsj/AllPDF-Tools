@@ -1,10 +1,13 @@
 'use client';
 
+import React, { useState } from 'react';
 import ToolPage from '@/components/ToolPage';
 import { RotateCw } from 'lucide-react';
 import { PDFDocument, degrees } from 'pdf-lib';
 
 export default function RotatePdfPage() {
+  const [rotationAngle, setRotationAngle] = useState(90);
+
   const handleProcess = async (files: File[]): Promise<Blob | null> => {
     if (files.length === 0) {
       throw new Error('Please select a PDF file.');
@@ -16,13 +19,13 @@ export default function RotatePdfPage() {
       
       const pages = pdf.getPages();
       pages.forEach(page => {
-        // Rotate each page by 90 degrees clockwise
+        // Rotate each page by the selected angle
         const currentRotation = page.getRotation().angle;
-        page.setRotation(degrees(currentRotation + 90));
+        page.setRotation(degrees(currentRotation + rotationAngle));
       });
       
       const pdfBytes = await pdf.save();
-      return new Blob([new Uint8Array(pdfBytes)], { type: 'application/pdf' });
+      return new Blob([new Uint8Array(pdfBytes) as any], { type: 'application/pdf' });
     } catch (error) {
       console.error('Error rotating PDF:', error);
       throw new Error('Failed to rotate PDF. Please make sure it is a valid PDF file.');
@@ -49,8 +52,9 @@ export default function RotatePdfPage() {
       <p>
         To rotate your PDF, simply drag and drop your file into the upload area above, 
         or click &quot;Choose File&quot; to select it from your computer or mobile device. Once uploaded, 
-        click the &quot;Rotate PDF&quot; button. Our system will process your document, rotating all pages 
-        by 90 degrees clockwise. Within seconds, your corrected PDF will be ready to download.
+        select the rotation angle (90°, 180°, or 270°) and click the &quot;Rotate PDF&quot; button. 
+        Our system will process your document, rotating all pages by the selected angle. 
+        Within seconds, your corrected PDF will be ready to download.
       </p>
       <p>
         Stop straining your neck to read sideways documents. Use our free online PDF rotator today 
@@ -62,14 +66,35 @@ export default function RotatePdfPage() {
   return (
     <ToolPage
       title="Rotate PDF"
-      description="Rotate your PDFs the way you need them. You can even rotate multiple PDFs at once!"
+      description="Rotate your PDFs the way you need them. Fast, secure, and 100% free."
       icon={RotateCw}
-      actionText="Rotate PDF (90°)"
+      actionText={`Rotate PDF (${rotationAngle}°)`}
       accept={{ 'application/pdf': ['.pdf'] }}
       multiple={false}
       onProcess={handleProcess}
       downloadFilename="rotated-document.pdf"
       seoContent={seoContent}
-    />
+    >
+      <div className="max-w-xs mx-auto text-left">
+        <label className="block text-sm font-medium text-slate-700 mb-2">
+          Rotation Angle:
+        </label>
+        <div className="grid grid-cols-3 gap-2">
+          {[90, 180, 270].map((angle) => (
+            <button
+              key={angle}
+              onClick={() => setRotationAngle(angle)}
+              className={`py-2 px-4 rounded-lg border font-medium transition-all ${
+                rotationAngle === angle
+                  ? 'bg-purple-600 text-white border-purple-600 shadow-sm'
+                  : 'bg-white text-slate-600 border-slate-200 hover:border-purple-400'
+              }`}
+            >
+              {angle}°
+            </button>
+          ))}
+        </div>
+      </div>
+    </ToolPage>
   );
 }

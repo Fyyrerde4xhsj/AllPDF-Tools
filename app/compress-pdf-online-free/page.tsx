@@ -15,7 +15,7 @@ export default function CompressPdfPage() {
       // Load and save the PDF to potentially reduce size by dropping unused objects
       const pdf = await PDFDocument.load(arrayBuffer, { updateMetadata: false });
       const pdfBytes = await pdf.save({ useObjectStreams: false });
-      return new Blob([new Uint8Array(pdfBytes)], { type: 'application/pdf' });
+      return new Blob([new Uint8Array(pdfBytes) as any], { type: 'application/pdf' });
     } catch (error) {
       console.error('Error compressing PDF:', error);
       throw new Error('Failed to compress PDF. Please make sure it is a valid PDF file.');

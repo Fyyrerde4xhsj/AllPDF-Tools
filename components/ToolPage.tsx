@@ -15,6 +15,7 @@ interface ToolPageProps {
   onProcess: (files: File[]) => Promise<Blob | null>;
   downloadFilename: string;
   seoContent: React.ReactNode;
+  children?: React.ReactNode;
 }
 
 export default function ToolPage({
@@ -27,6 +28,7 @@ export default function ToolPage({
   onProcess,
   downloadFilename,
   seoContent,
+  children,
 }: ToolPageProps) {
   const [files, setFiles] = useState<File[]>([]);
   const [isProcessing, setIsProcessing] = useState(false);
@@ -129,6 +131,13 @@ export default function ToolPage({
                     </li>
                   ))}
                 </ul>
+                
+                {children && (
+                  <div className="mb-6">
+                    {children}
+                  </div>
+                )}
+
                 <div className="text-center">
                   <button 
                     onClick={handleProcess}

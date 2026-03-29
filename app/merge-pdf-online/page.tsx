@@ -21,7 +21,7 @@ export default function MergePdfPage() {
       }
       
       const pdfBytes = await mergedPdf.save();
-      return new Blob([new Uint8Array(pdfBytes)], { type: 'application/pdf' });
+      return new Blob([new Uint8Array(pdfBytes) as any], { type: 'application/pdf' });
     } catch (error) {
       console.error('Error merging PDFs:', error);
       throw new Error('Failed to merge PDFs. Please make sure they are valid PDF files.');

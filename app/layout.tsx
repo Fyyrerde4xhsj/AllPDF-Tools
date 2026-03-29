@@ -34,12 +34,15 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
                   <button className="flex items-center text-slate-600 hover:text-purple-700 font-medium transition-colors">
                     All PDF Tools <ChevronDown className="ml-1 h-4 w-4" />
                   </button>
-                  <div className="absolute top-full right-0 mt-2 w-48 bg-white rounded-md shadow-lg border border-slate-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
-                    <div className="py-1">
-                      <Link href="/pdf-to-jpg" className="block px-4 py-2 text-sm text-slate-700 hover:bg-purple-50 hover:text-purple-700">PDF to JPG</Link>
-                      <Link href="/jpg-to-pdf" className="block px-4 py-2 text-sm text-slate-700 hover:bg-purple-50 hover:text-purple-700">JPG to PDF</Link>
-                      <Link href="/protect-pdf" className="block px-4 py-2 text-sm text-slate-700 hover:bg-purple-50 hover:text-purple-700">Protect PDF</Link>
-                    </div>
+                  <div className="absolute top-full right-0 mt-2 w-64 bg-white rounded-md shadow-lg border border-slate-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 grid grid-cols-1 gap-1 p-2">
+                    <Link href="/merge-pdf-online" className="block px-4 py-2 text-sm text-slate-700 hover:bg-purple-50 hover:text-purple-700 rounded-md">Merge PDF</Link>
+                    <Link href="/compress-pdf-online-free" className="block px-4 py-2 text-sm text-slate-700 hover:bg-purple-50 hover:text-purple-700 rounded-md">Compress PDF</Link>
+                    <Link href="/pdf-to-jpg" className="block px-4 py-2 text-sm text-slate-700 hover:bg-purple-50 hover:text-purple-700 rounded-md">PDF to JPG</Link>
+                    <Link href="/jpg-to-pdf" className="block px-4 py-2 text-sm text-slate-700 hover:bg-purple-50 hover:text-purple-700 rounded-md">JPG to PDF</Link>
+                    <Link href="/word-to-pdf" className="block px-4 py-2 text-sm text-slate-700 hover:bg-purple-50 hover:text-purple-700 rounded-md">Word to PDF</Link>
+                    <Link href="/protect-pdf" className="block px-4 py-2 text-sm text-slate-700 hover:bg-purple-50 hover:text-purple-700 rounded-md">Protect PDF</Link>
+                    <Link href="/unlock-pdf" className="block px-4 py-2 text-sm text-slate-700 hover:bg-purple-50 hover:text-purple-700 rounded-md">Unlock PDF</Link>
+                    <Link href="/rotate-pdf" className="block px-4 py-2 text-sm text-slate-700 hover:bg-purple-50 hover:text-purple-700 rounded-md">Rotate PDF</Link>
                   </div>
                 </div>
               </nav>
@@ -91,9 +94,9 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
               <div>
                 <h3 className="text-white font-semibold mb-4">Legal</h3>
                 <ul className="space-y-2 text-sm">
-                  <li><Link href="#" className="hover:text-white transition-colors">Privacy Policy</Link></li>
-                  <li><Link href="#" className="hover:text-white transition-colors">Terms of Service</Link></li>
-                  <li><Link href="#" className="hover:text-white transition-colors">Contact Us</Link></li>
+                  <li><Link href="/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</Link></li>
+                  <li><Link href="/terms-of-service" className="hover:text-white transition-colors">Terms of Service</Link></li>
+                  <li><Link href="/contact-us" className="hover:text-white transition-colors">Contact Us</Link></li>
                 </ul>
               </div>
             </div>

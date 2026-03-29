@@ -289,6 +289,59 @@ export default function UnlockPdfPage() {
           </div>
         </motion.div>
       )}
+
+      <div className="mt-20 prose prose-slate max-w-none">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+          <div>
+            <h2 className="text-2xl font-bold text-slate-900 mb-6">How to Unlock PDF Online</h2>
+            <ol className="space-y-4 text-slate-600">
+              <li>
+                <span className="font-bold text-emerald-600 mr-2">1.</span>
+                Select the password-protected PDF file you want to unlock.
+              </li>
+              <li>
+                <span className="font-bold text-emerald-600 mr-2">2.</span>
+                Upload it to our secure Unlock PDF tool.
+              </li>
+              <li>
+                <span className="font-bold text-emerald-600 mr-2">3.</span>
+                If the file is encrypted, enter the correct password when prompted.
+              </li>
+              <li>
+                <span className="font-bold text-emerald-600 mr-2">4.</span>
+                Click &quot;Unlock&quot; to remove the security restrictions.
+              </li>
+              <li>
+                <span className="font-bold text-emerald-600 mr-2">5.</span>
+                Download your unlocked PDF file instantly.
+              </li>
+            </ol>
+          </div>
+          <div>
+            <h2 className="text-2xl font-bold text-slate-900 mb-6">Features of our PDF Unlocker</h2>
+            <ul className="space-y-4 text-slate-600">
+              <li className="flex items-start gap-3">
+                <div className="w-6 h-6 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                  <Unlock className="w-3.5 h-3.5" />
+                </div>
+                <span><strong>Instant Decryption:</strong> Remove passwords from your PDFs in seconds.</span>
+              </li>
+              <li className="flex items-start gap-3">
+                <div className="w-6 h-6 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                  <Lock className="w-3.5 h-3.5" />
+                </div>
+                <span><strong>Secure Processing:</strong> Your files are processed entirely in your browser or deleted immediately after.</span>
+              </li>
+              <li className="flex items-start gap-3">
+                <div className="w-6 h-6 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                  <AlertCircle className="w-3.5 h-3.5" />
+                </div>
+                <span><strong>No Installation:</strong> Works directly in your web browser on any device.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

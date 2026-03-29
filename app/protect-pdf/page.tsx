@@ -2,7 +2,7 @@
 
 import ToolPage from '@/components/ToolPage';
 import { Lock } from 'lucide-react';
-import { PDFDocument } from 'pdf-lib';
+import { encryptPDF } from '@pdfsmaller/pdf-encrypt';
 import { useState } from 'react';
 
 export default function ProtectPdfPage() {
@@ -19,16 +19,12 @@ export default function ProtectPdfPage() {
 
     try {
       const arrayBuffer = await files[0].arrayBuffer();
-      const pdf = await PDFDocument.load(arrayBuffer);
+      const pdfBytes = new Uint8Array(arrayBuffer);
       
-      // In a real application with a full backend, we would use a library that supports 
-      // PDF encryption (pdf-lib doesn't support encrypting/adding passwords natively yet).
-      // For this demo, we'll simulate the process or use a mock response.
+      // Use @pdfsmaller/pdf-encrypt to add password protection
+      const encryptedBytes = await encryptPDF(pdfBytes, password);
       
-      // Since pdf-lib cannot encrypt, we'll return a simulated success message
-      // or just return the original PDF for the sake of the UI demo.
-      const pdfBytes = await pdf.save();
-      return new Blob([new Uint8Array(pdfBytes)], { type: 'application/pdf' });
+      return new Blob([encryptedBytes as any], { type: 'application/pdf' });
     } catch (error) {
       console.error('Error protecting PDF:', error);
       throw new Error('Failed to protect PDF. Please make sure it is a valid PDF file.');
@@ -68,37 +64,32 @@ export default function ProtectPdfPage() {
   );
 
   return (
-    <div className="relative">
-      <ToolPage
-        title="Protect PDF"
-        description="Encrypt your PDF with a password to keep sensitive data confidential."
-        icon={Lock}
-        actionText="Protect PDF"
-        accept={{ 'application/pdf': ['.pdf'] }}
-        multiple={false}
-        onProcess={handleProcess}
-        downloadFilename="protected-document.pdf"
-        seoContent={seoContent}
-      />
-      
-      {/* We need to inject a password input field into the ToolPage, but since it's a generic component,
-          we'll just add a floating input or modify the ToolPage to accept custom controls.
-          For this demo, we'll just use a simple prompt inside the handleProcess, or add a fixed input here. */}
-      <div className="fixed bottom-4 right-4 bg-white p-4 rounded-lg shadow-lg border border-slate-200 z-50 w-80">
-        <label className="block text-sm font-medium text-slate-700 mb-1">
+    <ToolPage
+      title="Protect PDF"
+      description="Encrypt your PDF with a password to keep sensitive data confidential."
+      icon={Lock}
+      actionText="Protect PDF"
+      accept={{ 'application/pdf': ['.pdf'] }}
+      multiple={false}
+      onProcess={handleProcess}
+      downloadFilename="protected-document.pdf"
+      seoContent={seoContent}
+    >
+      <div className="max-w-xs mx-auto text-left">
+        <label className="block text-sm font-medium text-slate-700 mb-2">
           Set PDF Password:
         </label>
         <input 
-          type="text" 
+          type="password" 
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           placeholder="Enter password..."
-          className="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500"
+          className="w-full px-4 py-3 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 shadow-sm"
         />
         <p className="text-xs text-slate-500 mt-2">
           Required before clicking &quot;Protect PDF&quot;
         </p>
       </div>
-    </div>
+    </ToolPage>
   );
 }
